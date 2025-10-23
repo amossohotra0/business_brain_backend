@@ -6,6 +6,7 @@ class UserBase(BaseModel):
     email: EmailStr
     full_name: Optional[str] = None
     is_active: bool = True
+    is_email_verified: bool = False
 
 class UserCreate(UserBase):
     password: str
@@ -27,3 +28,13 @@ class Token(BaseModel):
 
 class TokenData(BaseModel):
     email: Optional[str] = None
+
+class EmailVerificationRequest(BaseModel):
+    email: EmailStr
+
+class EmailVerificationConfirm(BaseModel):
+    email: EmailStr
+    verification_code: str  # Changed from verification_token to verification_code
+
+class ResendVerificationRequest(BaseModel):
+    email: EmailStr
